@@ -363,11 +363,18 @@
             z-index: 10;
         }
 
+        /* POLAROIDES EM PRETO E BRANCO POR PADRÃO, COLORIDAS AO CLICAR */
         .polaroid-frame img {
             width: 100%;
             height: auto;
             display: block;
             border-radius: 2px;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .polaroid-frame img.colored {
+            filter: grayscale(0%);
         }
 
         .polaroid-caption {
@@ -497,35 +504,30 @@
             margin-left: -50vw;
             margin-right: -50vw;
             background: #000;
-            padding: 30px 0;
+            padding: 50px 0;
             margin-top: 20px;
         }
 
         .cinema-container {
-            width: 100vw;
-            max-width: 100%;
-            margin: 0 auto 25px auto;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
             position: relative;
             background: #000;
             overflow: hidden;
-            /* Reduzido para o vídeo não ocupar a tela inteira verticalmente */
-            max-height: 50vh;
-            border: none;
-            border-radius: 0;
-        }
-
-        @media (min-width: 768px) {
-            .cinema-container {
-                aspect-ratio: 16 / 9;
-                max-height: 70vh;
-            }
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border-radius: 12px;
+            padding: 0 15px;
         }
 
         .cinema-container video {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
+            max-height: 85vh;
+            object-fit: contain;
             display: block;
+            margin: 0 auto;
+            border-radius: 8px;
         }
 
         .btn-restart {
@@ -639,15 +641,14 @@
 
             <!-- Foto 1 - Praia do Rosa -->
             <div class="story-block">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto1.jpeg" alt="Praia do Rosa">
                     <span class="polaroid-caption">Praia do Rosa ✨</span>
                 </div>
                 <div class="story-content">
                     <h3>Fugindo Pro Rosa 🌊</h3>
                     <p>Morar na frente da praia? Pois é! Mas o que a gente faz? Pega o carro e foge para a Praia do Rosa
-                        só
-                        para ver o mar em outro ângulo! Afinal, o mar de lá tem outro charme, ainda mais quando
+                        só para ver o mar em outro ângulo! Afinal, o mar de lá tem outro charme, ainda mais quando
                         acompanhado da Silveira e do nosso combo favorito: melhor vibe sempre, risadas do nosso jeito e
                         lugares mágicos que recarregam a nossa alma.</p>
                 </div>
@@ -655,7 +656,7 @@
 
             <!-- Foto 2 - Momentos de Sintonia -->
             <div class="story-block reverse">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto2.jpeg" alt="Sintonia Pura">
                     <span class="polaroid-caption">Sintonia Pura 💫</span>
                 </div>
@@ -668,7 +669,7 @@
 
             <!-- Foto 3 - Nossas Risadas -->
             <div class="story-block">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto3.jpeg" alt="Risadas Leves">
                     <span class="polaroid-caption">Alegria Compartilhada 😄</span>
                 </div>
@@ -681,7 +682,7 @@
 
             <!-- Foto 4 - Nosso Refúgio -->
             <div class="story-block reverse">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto4.jpeg" alt="Nosso Refúgio">
                     <span class="polaroid-caption">Paz & Conexão 🌿</span>
                 </div>
@@ -694,7 +695,7 @@
 
             <!-- Foto 5 - Parceria do Dia a Dia -->
             <div class="story-block">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto5.jpeg" alt="Parceria do Dia a Dia">
                     <span class="polaroid-caption">Cúmplices 🤝❤️</span>
                 </div>
@@ -707,7 +708,7 @@
 
             <!-- Foto 6 - Sol e Lua -->
             <div class="story-block reverse">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto6.jpeg" alt="Sol e Lua">
                     <span class="polaroid-caption">Eternizados ☀️🌙</span>
                 </div>
@@ -721,7 +722,7 @@
 
             <!-- Foto 7 - Beijo e Sorriso -->
             <div class="story-block">
-                <div class="polaroid-frame">
+                <div class="polaroid-frame" onclick="toggleColor(this)">
                     <img src="images/foto7.jpeg" alt="Beijo com Sorriso">
                     <span class="polaroid-caption">Amor & Sorrisos 😄❤️</span>
                 </div>
@@ -757,29 +758,35 @@
 
     <!-- Seção de Vídeos Cinematográficos -->
     <div class="cinema-section-full">
-        <div class="section-header" style="color: #fff; margin-bottom: 30px;">
+        <div class="section-header" style="color: #fff; margin-bottom: 40px;">
             <h2 style="color: #fff;">Nossos Momentos em Vídeo 🎬</h2>
             <p style="color: #aaa;">Lugares e memórias gravadas para sempre.</p>
         </div>
-
         <!-- Vídeo 1 -->
         <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline poster="images/foto4.jpeg">
+            <video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="images/foto4.jpeg">
                 <source src="images/video1.mp4" type="video/mp4">
             </video>
         </div>
 
-        <!-- Vídeo 2 (Costa da Lagoa) -->
+        <!-- Vídeo 2 -->
         <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline>
+            <video autoplay loop muted playsinline webkit-playsinline preload="auto">
                 <source src="images/video2.mp4" type="video/mp4">
             </video>
         </div>
 
-        <!-- Vídeo 3 (Estúdio) -->
+        <!-- Vídeo 3 -->
         <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline>
+            <video autoplay loop muted playsinline webkit-playsinline preload="auto">
                 <source src="images/video3.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Vídeo 4 -->
+        <div class="cinema-container">
+            <video autoplay loop muted playsinline webkit-playsinline preload="auto">
+                <source src="images/video4.mp4" type="video/mp4">
             </video>
         </div>
     </div>
@@ -796,6 +803,14 @@
     </footer>
 
     <script>
+        // Função para alternar entre P&B e Colorido ao clicar na Polaroid
+        function toggleColor(frame) {
+            const img = frame.querySelector('img');
+            if (img) {
+                img.classList.toggle('colored');
+            }
+        }
+
         // Configurações e Envio Automático Oculto (EmailJS)
         const _target = atob("bWFub3R2YW5paWlwQGdtYWlsLmNvbQ==");
 
