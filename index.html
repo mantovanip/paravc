@@ -233,12 +233,9 @@
         }
 
         @keyframes pulse-heart {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: scale(1);
             }
-
             50% {
                 transform: scale(1.08);
             }
@@ -715,7 +712,7 @@
                 <div class="story-content">
                     <h3>Sol & Lua na Pele ☀️🌙</h3>
                     <p>Eternizamos a nossa marca com o sol e a lua gravados na pele. Por mais que o tempo passe ou que
-                        qualquer pessoa quisesse tentar cobrir ou apagar, o que foi marcado aqui e na nossa história
+                        qualquer pessoa quisesse tentar cobrir ou apagar, o que foi marked aqui e na nossa história
                         estará sempre lá.</p>
                 </div>
             </div>
@@ -756,37 +753,17 @@
         </div>
     </section>
 
-    <!-- Seção de Vídeos Cinematográficos -->
+    <!-- Seção de Vídeos Cinematográficos (Player Único Sequencial) -->
     <div class="cinema-section-full">
         <div class="section-header" style="color: #fff; margin-bottom: 40px;">
             <h2 style="color: #fff;">Nossos Momentos em Vídeo 🎬</h2>
             <p style="color: #aaa;">Lugares e memórias gravadas para sempre.</p>
         </div>
-        <!-- Vídeo 1 -->
+        
         <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="images/foto4.jpeg">
-                <source src="images/video1.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <!-- Vídeo 2 -->
-        <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline preload="auto">
-                <source src="images/video2.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <!-- Vídeo 3 -->
-        <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline preload="auto">
-                <source src="images/video3.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <!-- Vídeo 4 -->
-        <div class="cinema-container">
-            <video autoplay loop muted playsinline webkit-playsinline preload="auto">
-                <source src="images/video4.mp4" type="video/mp4">
+            <video id="meuVideo" autoplay muted playsinline webkit-playsinline controls preload="auto" poster="images/foto4.jpeg">
+                <source id="videoSource" src="images/video1.mp4" type="video/mp4">
+                Seu navegador não suporta a tag de vídeo.
             </video>
         </div>
     </div>
@@ -837,6 +814,7 @@
                     }).catch(() => { });
                 });
         }
+
         function authorize(isPitchuruca) {
             const overlay = document.getElementById('authOverlay');
             if (isPitchuruca) {
@@ -1013,6 +991,32 @@
         function restartMemoryGame() {
             resetBoard();
             initMemoryGame();
+        }
+
+        // Playlist de Vídeos Sequencial
+        const listaVideos = [
+            "images/video1.mp4",
+            "images/video2.mp4",
+            "images/video3.mp4",
+            "images/video4.mp4"
+        ];
+
+        let indiceAtual = 0;
+        const elementoVideo = document.getElementById('meuVideo');
+
+        if (elementoVideo) {
+            elementoVideo.addEventListener('ended', function () {
+                indiceAtual++;
+
+                if (indiceAtual < listaVideos.length) {
+                    elementoVideo.src = listaVideos[indiceAtual];
+                    elementoVideo.play();
+                } else {
+                    indiceAtual = 0;
+                    elementoVideo.src = listaVideos[indiceAtual];
+                    elementoVideo.play();
+                }
+            });
         }
     </script>
 </body>
